@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.npy
+*.bin
+*.pdf
+*.aux
+*.log
+*.bbl
+*.blg
+.pytest_cache/
