@@ -1,0 +1,50 @@
+﻿组别,线数,角度,IoU,CD,MAE,来源日志,备注
+A,16,"grid(0,4,…,60)",0.248,0.3484,1.747,E6 §二 L28；pred/A,batch_infer.py --row_mode uniform --row_start 0；metrics.py --no_backfill；与一期 E2 回归一致
+D_grid9,9,"grid(重投影,槽位 6-15,容差 0.85°)",0.0573,0.7616,4.052,E6 §二 L29；pred/D,batch_infer.py（grid9 输入）；metrics.py --no_backfill；重投影管线，角度吸附到网格
+drop9_gt,9,"GT slices, slots 0/1/3/4/6/7/8 zeroed",0.1577,0.5751,3.052,E6 §二b；pred/drop9_gt,"与 A 同管线；GT 切片 16 行置零 7 行；make_drop9_gt.py；95% CI [0.1555, 0.1601]（E12，2026-12-02）"
+drop9,9,"grid(重投影,随机缺 7 行)",0.0571,0.6750,3.795,E6 §二 L32；E6 §二b；pred/drop9,batch_infer.py（drop9 输入）；metrics.py --no_backfill；管线 R（rimg16/uniform 派生）
+offset16,16,E8c 0.85° 重投影(混杂),0.1662,0.3879,2.479,E6 §二 L33；E6 §八 L136；pred/offset16,batch_infer.py（整体偏移后重投影）；metrics.py --no_backfill；E8c 0.5 槽点，0 槽=0.0908，不作角度对照
+E3b,9,real(−15°~+1°),0.0019,4.8178,16.402,E6 §二 L31；rimg16/vlp16→pred/E3b,batch_infer.py --input16；metrics.py --no_backfill；9 条几何线、容差匹配后 11/16 行非空
+E3a,16,重投影(混杂),0.0908,0.4778,2.837,E6 §二 L30；pred/E3a,batch_infer.py（均匀 16 线重投影）；metrics.py --no_backfill；仅作重投影混杂示例，不参与角度论证
+A1,16,+1 行,0.1126,0.4160,2.618,E2 §二 L30；pred/A1,batch_infer.py --row_start 1；metrics.py --no_backfill；位置先验曲线
+B,16,+2 行,0.0632,0.5071,3.227,E2 §二 L31；pred/B,batch_infer.py --row_start 2；metrics.py --no_backfill；位置先验曲线
+A3,16,+3 行,0.0415,0.6165,3.979,E2 §二 L32；pred/A3,batch_infer.py --row_start 3；metrics.py --no_backfill；位置先验曲线；条件化前的 k=3 基线
+C_random16,16,随机 16 行,0.0553,0.6258,3.556,E2 §二 L33；pred/C,batch_infer.py --row_mode random --seed 0；metrics.py --no_backfill；同密度随机位置
+e4b_k0,16,grid,0.1807,0.3953,1.751,E6 §三 L43；pred/e4b_k0,train_e4.py --kmax 3 --p0 0.5；batch_infer.py --three_ch；metrics.py --no_backfill
+e4b_k3,16,+3 行,0.1494,0.4084,1.828,E6 §三 L44；pred/e4b_k3,train_e4.py 同上；batch_infer.py --three_ch --row_start 3；metrics.py --no_backfill
+e4b_grid9,9,grid,0.0344,0.7654,3.924,E6 §三 L45；pred/e4b_grid9,batch_infer.py --three_ch（grid9 输入）；metrics.py --no_backfill
+e4b_real,9,real,0.0027,4.1169,15.554,E6 §三 L46；pred/e4b_real,batch_infer.py --three_ch --input16（vlp16 输入）；metrics.py --no_backfill
+e4b_drop9,9,grid(随机缺 7 行),0.0405,NA,NA,E6 §五 L79；pred/e4b_drop9,batch_infer.py --three_ch（drop9 输入）；metrics.py --no_backfill（仅 IoU）；E6c 未测 CD/MAE
+e4d_k0,16,grid,0.1614,NA,NA,E6 §六 L96；pred/e4d_k0,train_e4.py --pdrop 0.5 --ndrop_max 7；batch_infer.py --three_ch；metrics.py --no_backfill（仅 IoU）
+e4d_k3,16,+3 行,0.149,NA,NA,E6 §六 L97；pred/e4d_k3,train_e4.py 同上；batch_infer.py --three_ch --row_start 3；metrics.py --no_backfill（仅 IoU）
+e4d_grid9,9,grid,0.043,NA,NA,E6 §六 L98；pred/e4d_grid9,batch_infer.py --three_ch（grid9 输入）；metrics.py --no_backfill（仅 IoU）
+e4d_real,9,real,0.0028,NA,NA,E6 §六 L99；pred/e4d_real,batch_infer.py --three_ch --input16（vlp16 输入）；metrics.py --no_backfill（仅 IoU）
+e4d_drop9,9,grid(随机缺 7 行),0.0659,NA,NA,E6 §六 L100；pred/e4d_drop9,batch_infer.py --three_ch（drop9 输入）；metrics.py --no_backfill（仅 IoU）；高于基线 drop9 0.0571
+warp_real,9,real→grid,0.0649,0.7415,4.25,E6 §七 L117；pred/warp,batch_infer.py（warp 输入，模型不变）；metrics.py --no_backfill；免训练重采样
+e4b_warp,9,warp,0.0359,0.7725,4.10,E6 §七 L118；pred/e4b_warp,batch_infer.py --three_ch（warp 输入）；metrics.py --no_backfill
+e4d_warp,9,warp,0.0399,0.6740,3.47,E6 §七 L119；pred/e4d_warp,batch_infer.py --three_ch（warp 输入）；metrics.py --no_backfill
+baseline_avg,16,k=0..3 平均,0.1163,NA,NA,"E5 §二 L27；pred/A, A1, B, A3",batch_infer.py --row_start 0..3；metrics.py --no_backfill（仅 IoU）；四组均值
+mask_avg,16,k=0..3 平均,0.1407,NA,NA,E5 §二 L28；pred/mk_*,batch_infer.py --three_ch --use_ch 02；metrics.py --no_backfill（仅 IoU）
+elev_avg,16,k=0..3 平均,0.1487,NA,NA,E5 §二 L29；pred/el_*,batch_infer.py --three_ch --use_ch 01；metrics.py --no_backfill（仅 IoU）
+full_avg,16,k=0..3 平均,0.1565,NA,NA,E5 §二 L30；pred/e4b_*,batch_infer.py --three_ch；metrics.py --no_backfill（仅 IoU）；四组均值
+elev_k3,16,+3 行,0.1533,NA,NA,E5 §二 L29；pred/el_k3,batch_infer.py --three_ch --use_ch 01 --row_start 3；metrics.py --no_backfill（仅 IoU）
+E1_official_500f,16,grid,0.2747,0.2352,NA,E1 §三；官方脚本,main_lidar_upsampling.py --eval；500 帧；口径与本文不同，不参与对比；E1 的 MAE 为归一化口径，未列入
+E1_published,16,grid(原文报告),0.4174,0.1207,NA,E1 §三（论文 Table 2）,原文报告值；仅用于披露复现差距（0.2747 vs 0.4174），不参与任何对比
+A_00,16,"grid(0,4,…,60)",0.3514,,,E13 §三；E13_A_00.log,序列 00 前 200 帧；同 ckpt；仅 IoU 回传
+drop9_gt_00,9,"GT slices, slots 0/1/3/4/6/7/8 zeroed",0.2390,,,E13 §三；E13_drop9_gt_00.log,G 管线稀疏对照；仅 IoU 回传
+grid9_00,9,"grid(reprojected, slots 5-15)",0.1293,,,E13 §三；E13_grid9_00.log,R 管线；仅 IoU 回传
+E3b_00,9,real(-15..+1),0.0055,,,E13 §三；E13_E3b_00.log,真实仰角；仅 IoU 回传
+warp_00,9,real->grid,0.1286,,,E13 §三；E13_warp_00.log,免训练重采样；仅 IoU 回传
+warp_eps_s08_+0.00,9,real->grid,0.0649,0.7415,4.245,E14 §四；E14_eps_s08_+0.00.log,warp 基线；同 E6 §七/E12 的 warp_real
+warp_eps_s08_+0.05,9,real->grid,0.0649,,,E14 §四；E14_eps_s08_+0.05.log,与 +0.00 逐字节同输入（data_hash 相同）
+warp_eps_s08_-0.05,9,real->grid,0.0649,,,E14 §四；E14_eps_s08_-0.05.log,与 +0.00 逐字节同输入
+warp_eps_s08_+0.10,9,real->grid,0.0524,0.7496,4.039,E14 §四；E14_eps_s08_+0.10.log,一行跨槽（-7°: 槽 10→11）
+warp_eps_s08_-0.10,9,real->grid,0.0649,,,E14 §四；E14_eps_s08_-0.10.log,与 +0.00 逐字节同输入
+warp_eps_s08_+0.20,9,real->grid,0.0524,,,E14 §四；E14_eps_s08_+0.20.log,与 +0.10 同输入
+warp_eps_s08_-0.20,9,real->grid,0.0649,,,E14 §四；E14_eps_s08_-0.20.log,与 +0.00 逐字节同输入
+warp_eps_s08_+0.50,9,real->grid,0.0408,0.7783,4.051,E14 §四；E14_eps_s08_+0.50.log,两行跨槽
+warp_eps_s08_-0.50,9,real->grid,0.0806,0.6352,3.838,E14 §四；E14_eps_s08_-0.50.log,两行向下一格；IoU 反升，机制为槽位/覆盖
+warp_eps_s08_+0.85,8,real->grid,0.0290,1.0035,6.055,E14 §四；E14_eps_s08_+0.85.log,保留行 9→8（+1° 行被挤出容差）
+warp_eps_s08_-0.85,9,real->grid,0.0810,0.6422,4.671,E14 §四；E14_eps_s08_-0.85.log,保留下 9 行，槽位整体下移
+warp_eps_s08_+1.00,8,real->grid,0.0250,1.2503,5.637,E14 §四；E14_eps_s08_+1.00.log,保留 8 行
+warp_eps_s08_-1.00,9,real->grid,0.0810,,,E14 §四；E14_eps_s08_-1.00.log,与 -0.85 同输入
