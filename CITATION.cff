@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "Please cite this software if you use these experiments."
+type: software
+title: "Beam Placement and Output Registration in LiDAR Range-Image Upsampling"
+authors:
+  - family-names: Liu
+    given-names: Hao-Peng
+  - family-names: Wang
+    given-names: Jiang-Liu
