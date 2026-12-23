@@ -1,6 +1,6 @@
 import numpy as np
 C=2*np.cos(np.deg2rad(2.))
-def predict(x,h):
+def predict(x,h,jump=0.5,tol=0.15):
     # x has no row h. Keys are physical beam IDs.
     assert h not in x and 1<=h<=7
     a,b=x[h-1],x[h+1]
@@ -9,7 +9,7 @@ def predict(x,h):
     a,b=a.astype(float),b.astype(float)
     mid=np.divide(C*a*b,a+b,out=np.zeros_like(a),where=both)
     plane=np.where(both,mid,lin)
-    use=both&(abs(a-b)>.5)
+    use=both&(abs(a-b)>jump)
     chosen=np.zeros_like(a);count=np.zeros_like(a,dtype=int)
     for s in [-1,1]:
         if h+3*s not in x: continue
@@ -18,7 +18,7 @@ def predict(x,h):
         with np.errstate(divide='ignore',invalid='ignore'):
             target=u*v/(C*v-u)
             third=u*v/(C*u-v)
-        ok=use&(u>0)&(v>0)&(w>0)&(abs(third-w)<=.15)&(target>=2)&(target<=80)
+        ok=use&(u>0)&(v>0)&(w>0)&(abs(third-w)<=tol)&(target>=2)&(target<=80)
         ok&=(target>=np.minimum(a,b)-.5)&(target<=np.maximum(a,b)+.5)
         chosen[ok]=target[ok];count+=ok
     edge=np.where(count==1,chosen,plane)

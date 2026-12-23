@@ -1,4 +1,4 @@
-"""Render E30 manuscript table bodies from the packaged numeric summaries."""
+"""Render manuscript table bodies from the packaged numeric summaries."""
 import argparse
 import csv
 from pathlib import Path
@@ -20,6 +20,12 @@ def index(filename, *keys):
 
 def line(*cells):
     return " & ".join(map(str, cells)) + r" \\"
+
+
+if __package__:
+    from .joint import joint_rows
+else:
+    from joint import joint_rows
 
 
 def tables():
@@ -71,7 +77,7 @@ def tables():
             direct.append(line(title if key=="linear" else "", name, f"{100*r['hit10']:.2f}",
                                f"{100*r['hit50']:.2f}", f"{r['mae']:.3f}"))
     return dict(registration=reg, blocks=blocks, newrows=other, placement=placement,
-                realrows=held, rows30=direct)
+                joint=joint_rows(), realrows=held, rows30=direct)
 
 
 if __name__ == "__main__":

@@ -7,3 +7,5 @@ authors:
     given-names: Hao-Peng
   - family-names: Wang
     given-names: Jiang-Liu
+version: "2.1.0"
+repository-code: "https://github.com/hope688/tulip-range-image"
