@@ -46,7 +46,7 @@ class GeometryTests(unittest.TestCase):
     def test_table_rows_and_sentinels(self):
         rows = tables()
         self.assertEqual([sum(line.endswith("\\\\") for line in group)
-                          for group in rows.values()], [8,6,6,7,5,9])
+                          for group in rows.values()], [8,6,6,7,4,5,9])
         self.assertIn("47.80", rows["rows30"][6])
         self.assertIn("0.2359", rows["registration"][2])
 
